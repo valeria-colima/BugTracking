@@ -1,0 +1,576 @@
+{
+  "info": {
+    "_postman_id": "c75fb72b-f231-4d71-b749-f378aec23dba",
+    "name": "Paylocity Benefits API",
+    "description": "Paylocity Benefits API\n\nContact Support:\n Name: Paylocity Corporation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "3895492"
+  },
+  "item": [
+    {
+      "name": "api",
+      "item": [
+        {
+          "name": "Employees",
+          "item": [
+            {
+              "name": "{id}",
+              "item": [
+                {
+                  "name": "/api/Employees/:id",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code is not 5xx\", () => {\r",
+                          "  pm.expect(pm.response.code).to.be.below(500);\r",
+                          "});\r",
+                          "pm.test(\"Status code is 200\", () => {\r",
+                          "  pm.response.to.have.status(200);\r",
+                          "});\r",
+                          "\r",
+                          "pm.test(\"Authorization header is present\", () => {\r",
+                          "  pm.request.headers.has(\"Authorization\");\r",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Basic VGVzdFVzZXI4NzU6NnBGQyFKTGsyZXwp",
+                        "type": "text"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/Employees/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "Employees",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "0694e256-166c-496d-8e8c-e969978878eb"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/Employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "Employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "eb0c79ef-413a-5070-431c-57327d257baa"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "body": ""
+                    }
+                  ]
+                },
+                {
+                  "name": "/api/Employees/:id",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code is not 5xx\", () => {\r",
+                          "  pm.expect(pm.response.code).to.be.below(500);\r",
+                          "});\r",
+                          "pm.test(\"Status code is 200\", () => {\r",
+                          "  pm.response.to.have.status(200);\r",
+                          "});\r",
+                          "\r",
+                          "pm.test(\"Authorization header is present\", () => {\r",
+                          "  pm.request.headers.has(\"Authorization\");\r",
+                          "});\r",
+                          "pm.test(\"Employee not found after delete\", () => {\r",
+                          "  pm.response.to.have.status(404);\r",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "disabledSystemHeaders": {
+                      "accept": true
+                    }
+                  },
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Basic VGVzdFVzZXI4NzU6NnBGQyFKTGsyZXwp",
+                        "type": "text",
+                        "disabled": true
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/Employees/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "Employees",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "0694e256-166c-496d-8e8c-e969978878eb"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/Employees/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "Employees",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "eb0c79ef-413a-5070-431c-57327d257baa"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "body": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "/api/Employees",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is not 5xx\", () => {\r",
+                      "  pm.expect(pm.response.code).to.be.below(500);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Authorization header is present\", () => {\r",
+                      "  pm.request.headers.has(\"Authorization\");\r",
+                      "});\r",
+                      "pm.test(\"Employee created\", () => {\r",
+                      "  pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "const body = pm.response.json();\r",
+                      "pm.collectionVariables.set(\"employeeId\", body.id);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Basic VGVzdFVzZXI4NzU6NnBGQyFKTGsyZXwp",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"Gutierritoz\",\n  \"lastName\": \"godin\",\n  \"username\": \"Holi\",\n  \"dependants\": 32,\n  \"expiration\": \"1981-12-25T08:57:43.600Z\",\n  \"salary\": 3444.107264527487\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/Employees",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Employees"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"username\": \"string\",\n  \"id\": \"50243ec7-76e3-3d77-54ea-a0561090e9b5\",\n  \"dependants\": 28,\n  \"expiration\": \"1981-12-25T08:57:43.600Z\",\n  \"salary\": 3444.107264527487\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/Employees",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "Employees"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                }
+              ]
+            },
+            {
+              "name": "/api/Employees",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is not 5xx\", () => {\r",
+                      "  pm.expect(pm.response.code).to.be.below(500);\r",
+                      "});\r",
+                      "pm.test(\"Status code is 200\", () => {\r",
+                      "  pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Authorization header is present\", () => {\r",
+                      "  pm.request.headers.has(\"Authorization\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {
+                  "accept": true
+                }
+              },
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Basic VGVzdFVzZXI4NzU6NnBGQyFKTGsyZXwp",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/Employees",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Employees"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/Employees",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "Employees"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                }
+              ]
+            },
+            {
+              "name": "/api/Employees",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is not 5xx\", () => {\r",
+                      "  pm.expect(pm.response.code).to.be.below(500);\r",
+                      "});\r",
+                      "pm.test(\"Status code is 200\", () => {\r",
+                      "  pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Authorization header is present\", () => {\r",
+                      "  pm.request.headers.has(\"Authorization\");\r",
+                      "});\r",
+                      "const employeeSchema = {\r",
+                      "  type: \"object\",\r",
+                      "  required: [\"id\", \"username\", \"firstName\", \"lastName\"],\r",
+                      "  properties: {\r",
+                      "    id: { type: \"string\" },\r",
+                      "    username: { type: \"string\" },\r",
+                      "    firstName: { type: \"string\" },\r",
+                      "    lastName: { type: \"string\" },\r",
+                      "    dependants: { type: \"number\" },\r",
+                      "    salary: { type: \"number\" },\r",
+                      "    gross: { type: \"number\" },\r",
+                      "    benefitsCost: { type: \"number\" },\r",
+                      "    net: { type: \"number\" }\r",
+                      "  }\r",
+                      "};\r",
+                      "\r",
+                      "pm.test(\"Response matches Employee schema\", () => {\r",
+                      "  pm.response.to.have.jsonSchema(employeeSchema);\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Basic VGVzdFVzZXI4NzU6NnBGQyFKTGsyZXwp",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"username\": \"string\",\n  \"id\": \"50243ec7-76e3-3d77-54ea-a0561090e9b5\",\n  \"dependants\": 28,\n  \"expiration\": \"1981-12-25T08:57:43.600Z\",\n  \"salary\": 3444.107264527487\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/Employees",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Employees"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Success",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"username\": \"string\",\n  \"id\": \"50243ec7-76e3-3d77-54ea-a0561090e9b5\",\n  \"dependants\": 28,\n  \"expiration\": \"1981-12-25T08:57:43.600Z\",\n  \"salary\": 3444.107264527487\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/Employees",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "Employees"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "pm.request.headers.upsert({\r",
+          "  key: \"Authorization\",\r",
+          "  value: `Basic ${pm.collectionVariables.get(\"authToken\")}`\r",
+          "});\r",
+          "\r",
+          "pm.request.headers.upsert({\r",
+          "  key: \"Accept\",\r",
+          "  value: \"application/json\"\r",
+          "});"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "/Prod"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "disabled": true
+    },
+    {
+      "key": "employeeId",
+      "value": ""
+    }
+  ]
+}
